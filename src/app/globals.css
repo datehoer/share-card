@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	--background: #F2F2F7;
+	--foreground: #000000;
+	--muted: #E5E5EA;
+	--muted-foreground: #8E8E93;
+	--border: #D1D1D6;
+	--accent: #FFFFFF;
+	--accent-foreground: #000000;
+	--primary: #007AFF;
+	--primary-foreground: #FFFFFF;
+	--secondary: #F8F8F8;
+	--secondary-foreground: #000000;
+
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 1rem;
+
+	--shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+	--shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+	--shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+
+	/* iOS/macOS tints */
+	--tint-blue: #0A84FF;
+	--tint-green: #30D158;
+	--tint-orange: #FF9F0A;
+	--tint-pink: #FF375F;
+	--tint-purple: #BF5AF2;
+	--tint-teal: #64D2FF;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+	--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+	:root {
+		--background: #000000;
+		--foreground: #FFFFFF;
+		--muted: #1C1C1E;
+		--muted-foreground: #8E8E93;
+		--border: #2C2C2E;
+		--accent: #1C1C1E;
+		--accent-foreground: #FFFFFF;
+		--primary: #0A84FF;
+		--primary-foreground: #000000;
+		--secondary: #0A0A0A;
+		--secondary-foreground: #FFFFFF;
+
+		/* dark tints aligned to iOS */
+		--tint-blue: #0A84FF;
+		--tint-green: #30D158;
+		--tint-orange: #FF9F0A;
+		--tint-pink: #FF375F;
+		--tint-purple: #BF5AF2;
+		--tint-teal: #64D2FF;
+	}
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* Focus */
+*:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* Selection */
+::selection { background: var(--primary); color: var(--primary-foreground); }
+
+/* Transitions */
+button, input, select, textarea, a { transition: all 150ms ease-in-out; }
+
+/* Components */
+.cu-card { background: var(--accent); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.cu-card-hover:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.cu-separator { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
+.cu-surface { background: color-mix(in oklab, var(--accent) 70%, transparent); backdrop-filter: saturate(180%) blur(12px); border: 1px solid color-mix(in oklab, var(--border) 70%, transparent); }
+.cu-button { background: var(--primary); color: var(--primary-foreground); border-radius: 0.625rem; padding: 0.625rem 1rem; font-weight: 600; }
+.cu-button:hover { filter: brightness(0.95); box-shadow: var(--shadow-sm); }
+.cu-button-ghost { background: transparent; color: var(--foreground); border: 1px solid var(--border); border-radius: 0.625rem; padding: 0.625rem 1rem; }
+
+/* New Apple-style utilities */
+.cu-input { background: color-mix(in oklab, var(--accent) 85%, transparent); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.625rem 0.75rem; color: var(--foreground); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+.cu-input::placeholder { color: var(--muted-foreground); }
+.cu-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 25%, transparent); }
+
+.cu-window { background: color-mix(in oklab, var(--accent) 80%, transparent); border: 1px solid var(--border); border-radius: 1rem; box-shadow: var(--shadow-lg); backdrop-filter: blur(16px) saturate(180%); }
+.cu-toolbar { background: color-mix(in oklab, var(--accent) 70%, transparent); border-bottom: 1px solid var(--border); }
+
+.cu-pill { border-radius: 9999px; background: color-mix(in oklab, var(--accent) 85%, transparent); border: 1px solid var(--border); padding: 0.25rem 0.625rem; }
+.cu-badge { border-radius: 9999px; padding: 0.25rem 0.5rem; font-weight: 600; }
+.cu-badge-blue { background: color-mix(in oklab, var(--tint-blue) 20%, transparent); color: var(--tint-blue); }
+.cu-badge-green { background: color-mix(in oklab, var(--tint-green) 20%, transparent); color: var(--tint-green); }
+.cu-badge-pink { background: color-mix(in oklab, var(--tint-pink) 20%, transparent); color: var(--tint-pink); }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
